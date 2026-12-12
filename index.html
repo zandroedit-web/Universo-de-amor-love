@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Galaxia de Amor para Ti</title>
+<style>
+:root{--pink:#ff3d9b;--pink2:#ff8ac4;--deep:#10040d;--white:#fff4fa}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030207;color:var(--white);font-family:Georgia,'Times New Roman',serif}
+body{background:radial-gradient(ellipse at 50% 50%,#210c1c 0%,#09040b 55%,#020105 100%)}
+#three{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+#fallback{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 72%,#7d1454 0%,transparent 40%)}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.62) 100%)}
+.screen{position:fixed;inset:0;z-index:4;display:grid;place-items:center;padding:18px;transition:opacity .65s,visibility .65s}
+.screen.off{opacity:0;visibility:hidden;pointer-events:none}
+.intro-card{width:min(90vw,440px);min-height:320px;padding:27px 24px 25px;border:1px solid #783e60;border-radius:17px;background:linear-gradient(145deg,rgba(35,5,20,.94),rgba(12,3,10,.96));box-shadow:0 0 42px #f34d9a25,inset 0 0 28px #e75b9b12;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+h1{font-size:clamp(31px,7vw,43px);line-height:1.04;margin:0 0 20px;color:#fff8fc;text-shadow:0 0 15px #eaa2ff,0 0 28px #b05ad9}
+.bunny-art{width:205px;height:118px;margin:0 auto 13px;filter:drop-shadow(0 0 10px #ff8ac4)}
+.subline{font:10px Arial,sans-serif;letter-spacing:2.1px;color:#e8c1d5;margin:5px 0 20px;text-transform:uppercase}
+button{font-family:Arial,sans-serif;cursor:pointer}
+.enter{border:1px solid #ffa8cf;border-radius:30px;padding:14px 25px;background:linear-gradient(90deg,#d94e9c,#ffb1d5);color:white;font-size:10px;font-weight:bold;letter-spacing:2px;box-shadow:0 0 18px #f55ca766;min-width:220px}
+.enter:hover{filter:brightness(1.13);transform:translateY(-1px)}
+#universe-ui{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .8s}
+#universe-ui.active{opacity:1}
+.topline{position:absolute;top:3.5%;left:0;right:0;text-align:center;font-size:clamp(17px,4vw,25px);text-shadow:0 0 15px #ff4ba6}
+.topline small{display:block;font:9px Arial,sans-serif;letter-spacing:3px;color:#f2a5ca;margin-top:7px}
+#orbit-labels{position:absolute;inset:0;pointer-events:none}
+.orbit-label{position:absolute;pointer-events:auto;border:0;background:transparent;color:#ff9acb;text-shadow:0 0 8px #ff1b92,0 0 17px #ff168b;font:700 clamp(10px,1.8vw,15px) Arial,sans-serif;letter-spacing:1.5px;padding:8px 10px;white-space:nowrap;transform:translate(-50%,-50%);animation:labelGlow 2.8s ease-in-out infinite alternate}
+.orbit-label:hover{color:white;filter:brightness(1.4);transform:translate(-50%,-50%) scale(1.12)}
+@keyframes labelGlow{from{text-shadow:0 0 5px #ff168b}to{text-shadow:0 0 15px #ff168b,0 0 26px #ff168b}}
+#label0{left:16%;top:40%}#label1{left:82%;top:37%}#label2{left:18%;top:69%}#label3{left:82%;top:69%}#label4{left:50%;top:83%}#label5{left:50%;top:24%}
+.card-modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.66);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
+.card-modal.open{opacity:1;visibility:visible;pointer-events:auto}
+.message-card{width:min(86vw,350px);max-height:86vh;overflow:auto;text-align:center;padding:15px 17px 19px;border:1px solid #4d1c37;border-radius:14px;background:linear-gradient(145deg,rgba(39,8,25,.98),rgba(12,3,10,.99));box-shadow:0 0 35px #f04c9a38}
+.art{height:170px;width:100%;border-radius:9px;display:grid;place-items:center;margin-bottom:12px;background:radial-gradient(ellipse at 50% 50%,#55404d,#160b16 68%);overflow:hidden}
+.art svg{width:100%;height:100%;max-width:290px}
+.message-card h2{font-size:21px;margin:8px 0 12px;color:#fff}
+.message-card p{font-size:12px;line-height:1.55;color:#f1dce7;margin:6px 0}
+.back{margin-top:13px;border:1px solid #884365;border-radius:25px;padding:9px 22px;background:#1a0914;color:#fff;font-size:9px;letter-spacing:1.5px}
+.heart-bubble{position:fixed;z-index:2;bottom:5%;right:7%;font-size:21px;filter:drop-shadow(0 0 8px #ff4ca4);pointer-events:none;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:600px){.orbit-label{font-size:9px;letter-spacing:.7px;padding:5px}#label0{left:14%;top:39%}#label1{left:84%;top:39%}#label2{left:17%;top:66%}#label3{left:83%;top:66%}#label4{top:82%}#label5{top:25%}.message-card{width:min(90vw,350px)}}
+</style>
+</head>
+<body>
+<div id="fallback"></div><canvas id="three"></canvas><div class="vignette"></div>
+<section class="screen" id="intro">
+ <div class="intro-card">
+  <h1>Una Galaxia de<br>Amor para Ti</h1>
+  <svg class="bunny-art" viewBox="0 0 240 130" aria-label="Dos conejitos abrazados">
+   <g stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#fff" d="M75 82 C54 68 56 48 69 37 C78 29 89 36 90 49 C101 36 113 37 118 48 C127 67 110 86 91 94Z"/>
+    <path fill="#fff" d="M105 87 C91 72 97 51 113 45 C127 39 138 50 135 63 C150 56 162 65 159 80 C155 101 132 108 115 100Z"/>
+    <path fill="#fff" d="M74 42 C66 22 70 8 79 9 C88 10 89 28 88 40Z"/>
+    <path fill="#fff" d="M91 43 C91 20 101 10 108 16 C115 22 104 39 100 48Z"/>
+    <path fill="#fff" d="M116 51 C111 28 117 17 126 21 C135 25 128 43 128 54Z"/>
+    <path fill="#fff" d="M132 55 C140 34 153 30 157 39 C161 48 145 59 137 63Z"/>
+    <path fill="#ffc4df" d="M81 63 Q85 59 89 63 Q85 68 81 63M116 76 Q120 72 124 76 Q120 81 116 76"/>
+    <path fill="none" d="M86 69q4 5 8 0M120 83q4 5 8 0"/>
+   </g>
+   <path d="M113 28 C109 19 120 13 126 22 C132 13 143 20 136 29 L125 39Z" fill="#ff75b5"/>
+   <path d="M96 88 Q105 73 116 85" fill="none" stroke="#ff9bc8" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div class="subline">ME GUSTAS MI RANITA</div>
+  <button class="enter" id="enter" type="button">ENTRAR A NUESTRO UNIVERSO</button>
+ </div>
+</section>
+<section id="universe-ui">
+ <div class="topline">Nuestro universo<small>UN LUGAR HECHO CON TODO MI AMOR</small></div>
+ <div id="orbit-labels">
+  <button class="orbit-label" id="label0" data-message="0">TE AMO</button>
+  <button class="orbit-label" id="label1" data-message="1">ME GUSTAS</button>
+  <button class="orbit-label" id="label2" data-message="2">HERMOSA</button>
+  <button class="orbit-label" id="label3" data-message="3">PERFECTA</button>
+  <button class="orbit-label" id="label4" data-message="4">TE ADORO</button>
+  <button class="orbit-label" id="label5" data-message="5">MI RANITA</button>
+ </div>
+</section>
+<div class="card-modal" id="modal">
+ <article class="message-card">
+  <div class="art" id="art"></div><h2 id="msgtitle"></h2><div id="msgbody"></div>
+  <button class="back" id="close" type="button">VOLVER ♥</button>
+ </article>
+</div>
+<div class="heart-bubble">♡</div>
+<script>
+(function(){
+const intro=document.getElementById('intro'), universe=document.getElementById('universe-ui'), modal=document.getElementById('modal');
+function enterUniverse(){intro.classList.add('off');universe.classList.add('active');}
+document.getElementById('enter').addEventListener('click',enterUniverse);
+const art=(emoji,accent)=>`<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g"><stop stop-color="${accent}" stop-opacity=".48"/><stop offset="1" stop-color="#100711" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" fill="#100711"/><ellipse cx="160" cy="90" rx="150" ry="85" fill="url(#g)"/><text x="160" y="112" text-anchor="middle" font-size="75">${emoji}</text><g fill="#ffacd2"><circle cx="45" cy="35" r="2"/><circle cx="275" cy="45" r="2"/><circle cx="70" cy="140" r="1.8"/><circle cx="255" cy="135" r="2"/></g><path d="M130 25 Q160 5 190 25" stroke="${accent}" stroke-opacity=".7" fill="none"/></svg>`;
+const messages=[
+{title:'Para ti',emoji:'🐰💗🌷',accent:'#ff77b9',lines:['Te amo porque haces latir mi corazón de una forma que nadie más consigue.','En cada recuerdo y en cada latido, estás tú.','Me encanta escucharte, descubrir tus pensamientos y compartir contigo hasta los momentos más sencillos.','Nunca eres una molestia para mí: tenerte en mi vida es algo que agradezco cada día.']},
+{title:'Me gustas, mi ranita',emoji:'🐸💕',accent:'#ff77b9',lines:['Me gustas por tu forma de ser, por tu sensibilidad y por esa manera tan especial que tienes de ver el mundo.','Me gusta cuando hablas muchísimo y cuando me cuentas hasta el detalle más pequeño de tu día.','No tienes que fingir estar bien ni esconder ninguna parte de ti conmigo.','Quiero seguir enamorándome de cada versión de ti, en cada etapa y en cada aventura.']},
+{title:'Hermosa',emoji:'🌷🦋💞',accent:'#f78bc3',lines:['Eres hermosa incluso en esos días en los que tú no consigues verlo.','Tu belleza no se limita a lo que se ve: también vive en tu corazón, en tu ternura y en tu sensibilidad.','Ojalá pudieras mirarte un instante con el cariño con el que yo te miro.','No necesitas parecerte a nadie ni cambiar para merecer amor: siendo tú ya eres maravillosa.']},
+{title:'Perfecta a mi manera de amar',emoji:'💗✨🌸',accent:'#e77ac1',lines:['No te quiero por ser perfecta, te quiero porque eres tú, con tus virtudes, tus dudas y tus días complicados.','Me encantan tus rarezas, tus ocurrencias, tus emociones y todo eso que te hace única.','No tienes que ganarte mi cariño siendo siempre fuerte o estando siempre feliz.','Quiero conocerte de verdad, respetarte y quererte sin pedirte que dejes de ser tú.']},
+{title:'Te adoro',emoji:'💌🌹💘',accent:'#ff6eae',lines:['Te adoro en las conversaciones interminables y también en los silencios tranquilos.','Quiero celebrar tus logros, acompañarte en tus miedos y recordarte lo mucho que vales cuando lo olvides.','No quiero que lo nuestro se base en momentos pasajeros, sino en confianza, respeto, paciencia y cariño.','Mi ilusión es construir contigo recuerdos que un día podamos mirar y sonreír al recordar.']},
+{title:'Mi ranita, mi lugar favorito',emoji:'🐸💖🌙',accent:'#ff8ac4',lines:['Si pudiera regalarte algo, sería la posibilidad de verte con mis ojos para que entendieras lo especial que eres.','Quiero ser alguien con quien puedas sentirte segura, escuchada, respetada y libre.','No prometo que todos los días sean fáciles, pero sí que quiero aprender contigo a cuidar lo que tenemos.','Entre millones de caminos, me hace feliz coincidir contigo y poder decirte: me gustas, te amo y te elijo.']}
+];
+function openMessage(index){const m=messages[index];document.getElementById('art').innerHTML=art(m.emoji,m.accent);document.getElementById('msgtitle').textContent=m.title;const body=document.getElementById('msgbody');body.replaceChildren(...m.lines.map(line=>{const p=document.createElement('p');p.textContent=line;return p}));modal.classList.add('open');}
+document.querySelectorAll('[data-message]').forEach(button=>button.addEventListener('click',()=>openMessage(Number(button.dataset.message))));
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+})();
+</script>
+<script>
+/* La escena 3D es independiente de los botones: aunque Three.js no cargue,
+   la navegación y todos los mensajes siguen funcionando. */
+(function(){
+const canvas=document.getElementById('three');
+const fallback=document.getElementById('fallback');
+function start(){
+ if(!window.THREE){fallback.style.background='radial-gradient(ellipse at 50% 70%,#641044 0%,#08030b 62%,#020105 100%)';return;}
+ try{
+ const THREE=window.THREE,renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight);
+ const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,500);
+ camera.position.set(0,12,39);camera.lookAt(0,1,0);
+ scene.add(new THREE.AmbientLight(0xff9acb,.8));
+ const light=new THREE.PointLight(0xff42a0,3,90);light.position.set(0,15,12);scene.add(light);
+ // Corazón 3D de partículas brillantes.
+ const heartPositions=[];
+ for(let i=0;i<18000;i++){
+  const t=Math.random()*Math.PI*2,r=Math.sqrt(Math.random());
+  const x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+  heartPositions.push(x*r*.62,(y*r*.62)+2.5,(Math.random()-.5)*3.2);
+ }
+ const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.Float32BufferAttribute(heartPositions,3));
+ const heart=new THREE.Points(hg,new THREE.PointsMaterial({color:0xff2997,size:.075,transparent:true,opacity:.94,blending:THREE.AdditiveBlending,depthWrite:false}));
+ heart.position.y=4;scene.add(heart);
+ // Plano galáctico, remolino y partículas en espiral.
+ const floor=new THREE.Group();floor.rotation.x=-.05;floor.position.y=-6;scene.add(floor);
+ const floorPositions=[];
+ for(let i=0;i<26000;i++){
+  const arm=Math.floor(Math.random()*3),r=Math.sqrt(Math.random())*23,a=r*.42+arm*Math.PI*2/3+(Math.random()-.5)*.55;
+  floorPositions.push(Math.cos(a)*r,(Math.random()-.5)*.24,Math.sin(a)*r*.58);
+ }
+ const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(floorPositions,3));
+ floor.add(new THREE.Points(fg,new THREE.PointsMaterial({color:0xff258e,size:.055,transparent:true,opacity:.72,blending:THREE.AdditiveBlending,depthWrite:false})));
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(3.1,.18,12,100),new THREE.MeshBasicMaterial({color:0xff168a,transparent:true,opacity:.85}));
+ ring.rotation.x=Math.PI/2;ring.position.y=.2;floor.add(ring);
+ const core=new THREE.Mesh(new THREE.CircleGeometry(1.05,64),new THREE.MeshBasicMaterial({color:0x030106}));
+ core.rotation.x=-Math.PI/2;core.position.y=.25;floor.add(core);
+ const dustPos=[];for(let i=0;i<7000;i++){const a=Math.random()*Math.PI*2,r=15+Math.random()*38;dustPos.push(Math.cos(a)*r,(Math.random()-.5)*25,Math.sin(a)*r)}
+ const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(dustPos,3));
+ scene.add(new THREE.Points(dg,new THREE.PointsMaterial({color:0xff9acb,size:.045,transparent:true,opacity:.6,blending:THREE.AdditiveBlending})));
+ let frame=0;function animate(){requestAnimationFrame(animate);const t=frame++*.008;heart.rotation.y=Math.sin(t*.5)*.13;heart.position.y=4+Math.sin(t*1.4)*.22;floor.rotation.y=t*.055;ring.rotation.z=t*.65;renderer.render(scene,camera)}animate();
+ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+ }catch(error){console.warn(error);fallback.style.background='radial-gradient(ellipse at 50% 70%,#641044 0%,#08030b 62%,#020105 100%)';}
+ }
+ if(window.THREE)start();else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js';s.onload=start;s.onerror=start;document.head.appendChild(s);}
+})();
+</script>
+</body>
+</html>
